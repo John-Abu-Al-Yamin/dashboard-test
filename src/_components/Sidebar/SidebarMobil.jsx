@@ -14,6 +14,7 @@ import {
 
 const SidebarMobil = () => {
   const [isExpanded, setIsExpanded] = useState(false);
+
   const mainLinks = [
     {
       name: "Overview",
@@ -46,6 +47,30 @@ const SidebarMobil = () => {
 
   const handleExpand = () => setIsExpanded((prev) => !prev);
 
+  const renderLink = (link) => (
+    <NavLink
+      key={link.path}
+      to={link.path}
+      className={({ isActive }) =>
+        `flex items-center gap-2 text-[10px] font-medium transition-all duration-300`
+      }
+    >
+      {({ isActive }) => (
+        <div
+          className={`flex items-center justify-center gap-2 rounded-md transition-all duration-300
+            ${isActive ? "bg-black text-white px-3 py-2 scale-105 shadow-sm" : "bg-transparent text-black hover:bg-gray-100 px-2 py-2"}`}
+        >
+          {link.icon}
+          {isActive && (
+            <span className="text-xs font-bold whitespace-nowrap">
+              {link.name}
+            </span>
+          )}
+        </div>
+      )}
+    </NavLink>
+  );
+
   return (
     <div
       className={`fixed bottom-2 left-2 right-2 flex flex-col items-center bg-white/25 
@@ -56,50 +81,13 @@ const SidebarMobil = () => {
     >
       {/* الأيقونات الأساسية */}
       <div className="flex justify-around items-center w-full py-4 transition-all duration-500">
-        {mainLinks.map((link) => (
-          <NavLink
-            key={link.path}
-            to={link.path}
-            className={({ isActive }) =>
-              `flex items-center gap-2 text-[10px] font-medium transition-all duration-300 
-               ${isActive ? "text-black" : "text-gray-700 hover:text-gray-900"}`
-            }
-          >
-            {({ isActive }) => (
-              <>
-                <div
-                  className={`flex items-center justify-center w-9 h-9 rounded-md transition-all duration-300 
-                    ${
-                      isActive
-                        ? "bg-black text-white scale-105 shadow-sm"
-                        : "bg-transparent text-black hover:bg-gray-100"
-                    }`}
-                >
-                  {link.icon}
-                </div>
-                <span
-                  className={`overflow-hidden whitespace-nowrap transition-all duration-300 ${
-                    isActive
-                      ? "opacity-100 translate-x-0 w-auto text-xs font-bold"
-                      : "opacity-0 -translate-x-2 w-0"
-                  }`}
-                >
-                  {link.name}
-                </span>
-              </>
-            )}
-          </NavLink>
-        ))}
+        {mainLinks.map(renderLink)}
 
         {/* زر التوسيع */}
         <button
           onClick={handleExpand}
           className={`flex items-center justify-center w-9 h-9 rounded-md transition-all duration-300
-            ${
-              isExpanded
-                ? "bg-black text-white scale-105 shadow-sm"
-                : "bg-transparent text-black hover:bg-gray-100"
-            }`}
+            ${isExpanded ? "bg-black text-white scale-105 shadow-sm" : "bg-transparent text-black hover:bg-gray-100"}`}
         >
           <EllipsisVertical size={18} />
         </button>
@@ -108,46 +96,9 @@ const SidebarMobil = () => {
       {/* القائمة الإضافية */}
       <div
         className={`flex flex-wrap justify-center gap-3 items-center w-full px-3 pb-3 transition-all duration-500
-          ${
-            isExpanded
-              ? "opacity-100 translate-y-0"
-              : "opacity-0 translate-y-5 pointer-events-none"
-          }`}
+          ${isExpanded ? "opacity-100 translate-y-0" : "opacity-0 translate-y-5 pointer-events-none"}`}
       >
-        {extraLinks.map((link) => (
-          <NavLink
-            key={link.path}
-            to={link.path}
-            className={({ isActive }) =>
-              `flex items-center gap-2 text-[10px] font-medium transition-all duration-300 
-               ${isActive ? "text-black" : "text-gray-700 hover:text-gray-900"}`
-            }
-          >
-            {({ isActive }) => (
-              <>
-                <div
-                  className={`flex items-center justify-center w-9 h-9 rounded-md transition-all duration-300 
-                    ${
-                      isActive
-                        ? "bg-black text-white scale-105 shadow-sm"
-                        : "bg-transparent text-black hover:bg-gray-100"
-                    }`}
-                >
-                  {link.icon}
-                </div>
-                <span
-                  className={`overflow-hidden whitespace-nowrap transition-all duration-300 ${
-                    isActive
-                      ? "opacity-100 translate-x-0 w-auto text-xs font-bold"
-                      : "opacity-0 -translate-x-2 w-0"
-                  }`}
-                >
-                  {link.name}
-                </span>
-              </>
-            )}
-          </NavLink>
-        ))}
+        {extraLinks.map(renderLink)}
       </div>
     </div>
   );

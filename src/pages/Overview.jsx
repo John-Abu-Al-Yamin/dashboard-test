@@ -115,39 +115,38 @@ const Overview = () => {
             <ModalAddAccount />
           </div>
         </div>
+{/* Accordion Section */}
+<Accordion type="single" collapsible className="space-y-3">
+  {/* Accounts Section */}
+  <AccordionItem
+    value="accounts"
+    className="rounded-2xl bg-orange-200 text-orange-900"
+  >
+    <AccordionTrigger className="p-5 text-lg font-semibold hover:bg-orange-300 hover:no-underline rounded-2xl transition-colors">
+      Accounts and cards
+    </AccordionTrigger>
+    <AccordionContent className="p-4 bg-orange-200 rounded-b-2xl">
+      <p className="text-gray-800">
+        Here you can see your linked accounts and cards. You can add, edit, or remove accounts using the "Add account" button above.
+      </p>
+    </AccordionContent>
+  </AccordionItem>
 
-        {/* Accordion Section */}
-        <Accordion type="single" collapsible className="space-y-3">
-          {/* Accounts Section */}
-          <AccordionItem
-            value="accounts"
-            className="rounded-2xl bg-orange-200 text-orange-900"
-          >
-            <AccordionTrigger className="p-5 text-lg font-semibold hover:bg-orange-300 rounded-2xl transition-colors">
-              Accounts and cards
-            </AccordionTrigger>
-            <AccordionContent className="p-4 bg-orange-100 rounded-b-2xl">
-              <p className="text-gray-800">
-                Here you can see your linked accounts and cards. You can add,
-                edit, or remove accounts using the "Add account" button above.
-              </p>
-            </AccordionContent>
-          </AccordionItem>
-          <AccordionItem
-            value="spending"
-            className="rounded-2xl bg-orange-200 text-orange-900"
-          >
-            <AccordionTrigger className="p-5 text-lg font-semibold hover:bg-orange-300 rounded-2xl transition-colors">
-              Your spending{" "}
-            </AccordionTrigger>
-            <AccordionContent className="p-4 bg-orange-100 rounded-b-2xl">
-              <p className="text-gray-800">
-                Track your daily, weekly, or monthly spending trends to manage
-                your budget more efficiently.
-              </p>
-            </AccordionContent>
-          </AccordionItem>
-        </Accordion>
+  {/* Spending Section */}
+  <AccordionItem
+    value="spending"
+    className="rounded-2xl bg-orange-200 text-orange-900"
+  >
+    <AccordionTrigger className="p-5 text-lg font-semibold hover:bg-orange-300 hover:no-underline rounded-2xl transition-colors">
+      Your spending
+    </AccordionTrigger>
+    <AccordionContent className="p-4 bg-orange-200 rounded-b-2xl">
+      <p className="text-gray-800">
+        Track your daily, weekly, or monthly spending trends to manage your budget more efficiently.
+      </p>
+    </AccordionContent>
+  </AccordionItem>
+</Accordion>
 
         {/* Transactions */}
         <div className="rounded-2xl bg-white p-6 shadow-sm">
