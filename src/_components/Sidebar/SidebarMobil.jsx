@@ -106,11 +106,13 @@ const SidebarMobil = () => {
       {/* الشريط الأساسي للموبايل */}
       <div
         className={`fixed bottom-2 left-2 right-2 flex justify-around items-center 
-    bg-white/10 dark:bg-black/20 px-2 
-    backdrop-blur-lg backdrop-saturate-150
-    shadow-2xl border border-white/20 dark:border-white/10 
-    rounded-xl z-50 md:hidden max-w-[95%] mx-auto 
-    transition-all duration-300 overflow-hidden h-[68px]`}
+    bg-gradient-to-br from-white/20 to-white/10 
+    dark:bg-gradient-to-br dark:from-black/20 dark:to-black/10
+    backdrop-blur-xl shadow-2xl shadow-black/10
+    border border-white/40 dark:border-white/15
+    rounded-2xl z-50 md:hidden max-w-[95%] mx-auto 
+     overflow-hidden h-[68px]
+    hover:shadow-3xl hover:shadow-black/20 transition-shadow duration-500`}
       >
         {navItems.slice(0, 4).map((item) => {
           const Icon = item.icon;
@@ -120,20 +122,25 @@ const SidebarMobil = () => {
             <NavLink
               key={item.href}
               to={item.href}
-              className={`flex flex-col items-center justify-center p-2 rounded-lg transition-all duration-300 flex-1 mx-1 min-w-0
+              className={`flex items-center justify-center p-2 rounded-lg transition-all duration-300 mx-1 min-w-0 relative
                 ${
                   isActive
-                    ? "bg-sidebar-primary dark:bg-white text-sidebar-primary-foreground dark:text-black shadow-sm"
+                    ? "bg-sidebar-primary dark:bg-white text-sidebar-primary-foreground dark:text-black shadow-sm px-3"
                     : "text-sidebar-foreground dark:text-sidebar-foreground hover:bg-sidebar-accent dark:hover:bg-sidebar-accent"
                 }`}
             >
-              <Icon
-                className="h-5 w-5 transition-colors duration-300"
-                strokeWidth={1.5}
-              />
-              <span className="text-xs mt-1 font-medium whitespace-nowrap truncate max-w-[60px] text-center">
-                {item.name.split(" ")[0]}
-              </span>
+              <div className="flex items-center gap-2">
+                <Icon
+                  className="h-5 w-5 transition-colors duration-300 flex-shrink-0"
+                  strokeWidth={1.5}
+                />
+                {/* عرض الاسم فقط عند التفعيل بجانب الأيقونة */}
+                {isActive && (
+                  <span className="text-xs font-medium whitespace-nowrap">
+                    {item.name.split(" ")[0]}
+                  </span>
+                )}
+              </div>
             </NavLink>
           );
         })}
@@ -141,23 +148,28 @@ const SidebarMobil = () => {
         {/* زر القائمة الموسعة */}
         <button
           onClick={handleExpand}
-          className={`flex flex-col items-center justify-center p-2 rounded-lg transition-all duration-300 flex-1 mx-1
+          className={`flex items-center justify-center p-2 rounded-lg transition-all duration-300 mx-1 min-w-0
             ${
               isExpanded
-                ? "bg-sidebar-primary dark:bg-white text-sidebar-primary-foreground dark:text-black shadow-sm"
+                ? "bg-sidebar-primary dark:bg-white text-sidebar-primary-foreground dark:text-black shadow-sm px-3"
                 : "text-sidebar-foreground dark:text-sidebar-foreground hover:bg-sidebar-accent dark:hover:bg-sidebar-accent"
             }`}
         >
-          <div
-            className={`transition-transform duration-300 ${
-              isExpanded ? "rotate-180" : ""
-            }`}
-          >
-            <ChevronUp size={20} />
+          <div className="flex items-center gap-2">
+            <div
+              className={`transition-transform duration-300 ${
+                isExpanded ? "rotate-180" : ""
+              }`}
+            >
+              <ChevronUp size={20} />
+            </div>
+            {/* عرض "المزيد" فقط عند التفعيل */}
+            {isExpanded && (
+              <span className="text-xs font-medium whitespace-nowrap">
+                {t("navigation.more")}
+              </span>
+            )}
           </div>
-          <span className="text-xs mt-1 font-medium">
-            {t("navigation.more")}
-          </span>
         </button>
       </div>
 
