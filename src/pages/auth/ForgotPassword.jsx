@@ -24,17 +24,17 @@ export function ForgotPasswordForm() {
   }
 
   return (
-    <Card className="w-full max-w-md bg-white border-black/10">
+    <Card className="w-full bg-transparent border-none shadow-none max-w-md  dark:bg-card  border border-border dark:border-border">
       <CardHeader className="space-y-1">
         <div className="flex items-center justify-center mb-4">
-          <div className="w-12 h-12 bg-black rounded-lg flex items-center justify-center">
-            <Mail className="w-6 h-6 text-white" />
+          <div className="w-12 h-12 bg-primary dark:bg-primary rounded-lg flex items-center justify-center">
+            <Mail className="w-6 h-6 text-primary-foreground dark:text-primary-foreground" />
           </div>
         </div>
-        <CardTitle className="text-2xl font-bold text-center text-black">
+        <CardTitle className="text-2xl font-bold text-center text-foreground dark:text-foreground">
           Forgot password?
         </CardTitle>
-        <CardDescription className="text-center text-black/60">
+        <CardDescription className="text-center text-muted-foreground dark:text-muted-foreground">
           No worries, we'll send you reset instructions
         </CardDescription>
       </CardHeader>
@@ -42,18 +42,18 @@ export function ForgotPasswordForm() {
       <form onSubmit={handleSubmit}>
         <CardContent className="space-y-4">
           <div className="space-y-2">
-            <Label htmlFor="email" className="text-black">
+            <Label htmlFor="email" className="text-foreground dark:text-foreground">
               Email
             </Label>
             <div className="relative">
-              <Mail className="absolute left-3 top-3 h-4 w-4 text-black/40" />
+              <Mail className="absolute left-3 top-3 h-4 w-4 text-muted-foreground dark:text-muted-foreground" />
               <Input
                 id="email"
                 type="email"
                 placeholder="name@example.com"
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
-                className="pl-10 bg-white border-black/10 text-black placeholder:text-black/40"
+                className="pl-10 bg-background dark:bg-background border-border dark:border-border text-foreground dark:text-foreground placeholder:text-muted-foreground dark:placeholder:text-muted-foreground"
                 required
               />
             </div>
@@ -63,14 +63,14 @@ export function ForgotPasswordForm() {
         <CardFooter className="flex flex-col my-3">
           <Button
             type="submit"
-            className="w-full bg-black text-white hover:bg-black/90"
+            className="w-full bg-primary dark:bg-primary text-primary-foreground dark:text-primary-foreground hover:bg-primary/90 dark:hover:bg-primary/90"
             disabled={isLoading}
           >
             {isLoading ? "Sending..." : "Reset password"}
           </Button>
 
           <Link to="/login" className="w-full">
-            <Button variant="ghost" className="w-full text-black hover:bg-black/5">
+            <Button variant="ghost" className="w-full mt-2 text-foreground dark:text-foreground hover:bg-accent dark:hover:bg-accent">
               <ArrowLeft className="w-4 h-4 mr-2" />
               Back to login
             </Button>

@@ -52,17 +52,17 @@ export function OtpVerificationForm() {
   };
 
   return (
-    <Card className="w-full max-w-md bg-white border-black/10">
+    <Card className="w-full max-w-md bg-transparent border-none shadow-none dark:bg-card border border-border dark:border-border">
       <CardHeader className="space-y-1">
         <div className="flex items-center justify-center mb-4">
-          <div className="w-12 h-12 bg-black rounded-lg flex items-center justify-center">
-            <Shield className="w-6 h-6 text-white" />
+          <div className="w-12 h-12 bg-primary dark:bg-primary rounded-lg flex items-center justify-center">
+            <Shield className="w-6 h-6 text-primary-foreground dark:text-primary-foreground" />
           </div>
         </div>
-        <CardTitle className="text-2xl font-bold text-center text-black">
+        <CardTitle className="text-2xl font-bold text-center text-foreground dark:text-foreground">
           Verify your identity
         </CardTitle>
-        <CardDescription className="text-center text-black/60">
+        <CardDescription className="text-center text-muted-foreground dark:text-muted-foreground">
           Enter the 6-digit code sent to your email
         </CardDescription>
       </CardHeader>
@@ -80,15 +80,15 @@ export function OtpVerificationForm() {
               value={otp[index]}
               onChange={(e) => handleChange(index, e.target.value)}
               onKeyDown={(e) => handleKeyDown(index, e)}
-              className="w-12 h-14 text-center text-2xl font-bold bg-white border border-black/10 rounded-lg focus:outline-none focus:ring-2 focus:ring-black text-black"
+              className="w-12 h-14 text-center text-2xl font-bold bg-background dark:bg-background border border-border dark:border-border rounded-lg focus:outline-none focus:ring-2 focus:ring-primary dark:focus:ring-primary text-foreground dark:text-foreground"
             />
           ))}
         </div>
 
         {/* المؤقت أو إعادة الإرسال */}
         <div className="text-center">
-          <p className="text-sm text-black/60">
-            Resend code in <span className="font-medium text-black">60s</span>
+          <p className="text-sm text-muted-foreground dark:text-muted-foreground">
+            Resend code in <span className="font-medium text-foreground dark:text-foreground">60s</span>
           </p>
         </div>
       </CardContent>
@@ -96,12 +96,12 @@ export function OtpVerificationForm() {
       <CardFooter className="flex flex-col space-y-3">
         <Button
           onClick={handleVerify}
-          className="w-full bg-black text-white hover:bg-black/90"
+          className="w-full bg-primary dark:bg-primary text-primary-foreground dark:text-primary-foreground hover:bg-primary/90 dark:hover:bg-primary/90"
         >
           Verify code
         </Button>
         <Link to="/login" className="w-full">
-          <Button variant="ghost" className="w-full text-black hover:bg-black/5">
+          <Button variant="ghost" className="w-full text-foreground dark:text-foreground hover:bg-accent dark:hover:bg-accent">
             <ArrowLeft className="w-4 h-4 mr-2" />
             Back to login
           </Button>

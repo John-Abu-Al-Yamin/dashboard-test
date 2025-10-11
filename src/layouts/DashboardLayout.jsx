@@ -3,8 +3,9 @@ import Sidebar from "@/_components/Sidebar/Sidebar";
 import SidebarMobil from "@/_components/Sidebar/SidebarMobil";
 
 const DashboardLayout = () => {
+  
   return (
-    <div className="flex h-screen">
+    <div className={`flex h-screen`}>
       {/* Sidebar كبيرة (للـ Desktop) */}
       <div className="hidden md:flex">
         <Sidebar />
@@ -16,7 +17,7 @@ const DashboardLayout = () => {
       </div>
 
       {/* المحتوى اللي بيتغير */}
-      <div className="flex-1 bg-gray-100  overflow-auto">
+      <div className="flex-1   overflow-auto">
         <Outlet />
       </div>
     </div>
