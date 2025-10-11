@@ -34,10 +34,10 @@ const SidebarMobil = () => {
       href: "/dashboard/accounts",
       icon: Circle,
     },
-    { 
-      name: t("navigation.cards"), 
-      href: "/dashboard/cards", 
-      icon: CreditCard 
+    {
+      name: t("navigation.cards"),
+      href: "/dashboard/cards",
+      icon: CreditCard,
     },
     {
       name: t("navigation.transactions"),
@@ -105,10 +105,12 @@ const SidebarMobil = () => {
     <>
       {/* الشريط الأساسي للموبايل */}
       <div
-        className={`fixed bottom-2 left-2 right-2 flex justify-around items-center bg-sidebar dark:bg-sidebar
-          rounded-xl z-50 md:hidden backdrop-blur-sm
-          border border-sidebar-border dark:border-sidebar-border shadow-lg
-          max-w-[95%] mx-auto transition-all duration-300 overflow-hidden h-[68px]`}
+        className={`fixed bottom-2 left-2 right-2 flex justify-around items-center 
+    bg-white/10 dark:bg-black/20 px-2 
+    backdrop-blur-lg backdrop-saturate-150
+    shadow-2xl border border-white/20 dark:border-white/10 
+    rounded-xl z-50 md:hidden max-w-[95%] mx-auto 
+    transition-all duration-300 overflow-hidden h-[68px]`}
       >
         {navItems.slice(0, 4).map((item) => {
           const Icon = item.icon;
@@ -130,7 +132,7 @@ const SidebarMobil = () => {
                 strokeWidth={1.5}
               />
               <span className="text-xs mt-1 font-medium whitespace-nowrap truncate max-w-[60px] text-center">
-                {item.name.split(' ')[0]}
+                {item.name.split(" ")[0]}
               </span>
             </NavLink>
           );
@@ -146,7 +148,11 @@ const SidebarMobil = () => {
                 : "text-sidebar-foreground dark:text-sidebar-foreground hover:bg-sidebar-accent dark:hover:bg-sidebar-accent"
             }`}
         >
-          <div className={`transition-transform duration-300 ${isExpanded ? 'rotate-180' : ''}`}>
+          <div
+            className={`transition-transform duration-300 ${
+              isExpanded ? "rotate-180" : ""
+            }`}
+          >
             <ChevronUp size={20} />
           </div>
           <span className="text-xs mt-1 font-medium">
@@ -158,15 +164,16 @@ const SidebarMobil = () => {
       {/* القائمة الموسعة - تفتح من الأسفل */}
       <div
         className={`fixed inset-0 z-50 md:hidden transition-all duration-500 ease-in-out
-          ${isExpanded 
-            ? 'opacity-100 pointer-events-auto' 
-            : 'opacity-0 pointer-events-none'
+          ${
+            isExpanded
+              ? "opacity-100 pointer-events-auto"
+              : "opacity-0 pointer-events-none"
           }`}
       >
         {/* الخلفية المعتمة */}
         <div
           className={`absolute inset-0 bg-black/60 dark:bg-black/60 backdrop-blur-sm transition-opacity duration-500
-            ${isExpanded ? 'opacity-100' : 'opacity-0'}`}
+            ${isExpanded ? "opacity-100" : "opacity-0"}`}
           onClick={handleExpand}
         />
 
@@ -174,7 +181,7 @@ const SidebarMobil = () => {
         <div
           className={`absolute bottom-0 left-0 right-0 bg-sidebar dark:bg-sidebar rounded-t-3xl border-t border-sidebar-border dark:border-sidebar-border shadow-2xl
             transform transition-transform duration-500 ease-in-out
-            ${isExpanded ? 'translate-y-0' : 'translate-y-full'}`}
+            ${isExpanded ? "translate-y-0" : "translate-y-full"}`}
         >
           {/* المؤشر للسحب */}
           <div className="flex justify-center pt-3 pb-2">
@@ -223,7 +230,7 @@ const SidebarMobil = () => {
                 <h3 className="text-xs font-semibold text-sidebar-foreground/70 dark:text-sidebar-foreground/70 uppercase tracking-wider mb-3 px-3">
                   {t("settings.title")}
                 </h3>
-                
+
                 {/* تبديل السمة */}
                 <div
                   className="flex items-center justify-between rounded-lg px-3 py-2.5 text-sm font-medium cursor-pointer
